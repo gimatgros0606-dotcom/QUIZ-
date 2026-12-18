@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz — Offline Soru &amp; Test</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">Q</div>
+        <div>
+          <h1>Quiz</h1>
+          <p class="subtitle">Çevrimdışı Soru Bankası &amp; Test Çözücü</p>
+        </div>
+      </div>
+      <div class="row wrap">
+        <span class="privacy-pill">%100 Offline • Reklamsız</span>
+        <button id="themeToggleBtn" type="button" class="small">Koyu Mod</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Toplam Soru</div>
+          <div id="statTotal" class="stat-value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Çözülen Test</div>
+          <div id="statTests" class="stat-value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Başarı Oranı</div>
+          <div id="statRate" class="stat-value">%0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row between wrap">
+        <h2>Hızlı Quiz Başlat</h2>
+        <div class="row wrap">
+          <select id="quizCategorySelect">
+            <option value="all">Tüm Dersler</option>
+          </select>
+          <button id="startQuizBtn" type="button" class="primary">Testi Başlat</button>
+        </div>
+      </div>
+
+      <div id="quizArea" class="quiz-area hidden">
+        <div class="row between">
+          <span id="quizProgress" class="muted">Soru 1 / 1</span>
+          <span id="quizScoreLive" class="chip">Doğru: 0</span>
+        </div>
+        <div id="quizQuestionText" class="quiz-question"></div>
+        <div id="quizOptions" class="options-grid"></div>
+        <div id="quizFeedback" class="feedback hidden"></div>
+        <div class="row between" style="margin-top: 12px;">
+          <button id="quitQuizBtn" type="button" class="small">Çık</button>
+          <button id="nextQuestionBtn" type="button" class="primary hidden">Sonraki Soru</button>
+        </div>
+      </div>
+
+      <div id="quizResult" class="result-box hidden"></div>
+    </section>
+
+    <section class="card">
+      <h2>Yeni Soru Ekle</h2>
+      <form id="addQuestionForm" class="form-grid">
+        <input id="qCategory" type="text" placeholder="Ders / Kategori (ör. Matematik)" required />
+        <input id="qText" type="text" placeholder="Soru metni..." class="full" required />
+        <input id="optA" type="text" placeholder="A Şıkkı" required />
+        <input id="optB" type="text" placeholder="B Şıkkı" required />
+        <input id="optC" type="text" placeholder="C Şıkkı" required />
+        <input id="optD" type="text" placeholder="D Şıkkı" required />
+        <select id="correctOpt" required>
+          <option value="0">Doğru Şık: A</option>
+          <option value="1">Doğru Şık: B</option>
+          <option value="2">Doğru Şık: C</option>
+          <option value="3">Doğru Şık: D</option>
+        </select>
+        <button type="submit" class="primary">Soruyu Kaydet</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row between wrap">
+        <h2>Soru Bankası</h2>
+        <div class="row wrap">
+          <button id="exportBtn" type="button" class="small">JSON Yedek İndir</button>
+          <button id="importBtn" type="button" class="small">JSON Yükle</button>
+          <input id="importFile" type="file" accept="application/json" hidden />
+        </div>
+      </div>
+      <div id="questionList" class="list" style="margin-top: 12px;"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
